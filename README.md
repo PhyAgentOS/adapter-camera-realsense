@@ -1,10 +1,35 @@
-[English](README.md) | [中文](README_zh.md)
+# RealSense camera
 
 [English](README.md) | [简体中文](README_zh.md)
 
-# RealSense camera
-
 Release 2.0.1 corrects binary URL-audit false positives from incomplete upstream ELF strings while retaining checks for real SSH URLs. The Ubuntu 20.04 workflow produces `realsense_camera-v2.0.1-ubuntu20.04-x86_64.tar.gz`; compatibility follows the complete ELF audit and target-host verification. It remains a software pre-release pending device and sustained-stream acceptance.
+
+## Node interfaces and wiring
+
+Acquire RGB, depth and infrared frames from a RealSense camera. Color, depth, the two IR channels and the point cloud have distinct output IDs.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `realsense-camera` | `tick` | `image/color`, `image/depth`, `image/ir_left`, `image/ir_right`, `point_cloud` | timer | viewer / policy / estimation |
+
+Declared commands · [pyproject.toml](pyproject.toml) (`realsense-camera`, `realsense_camera`)
+
+Port definitions · [config.py](src/forge_devices_realsense_camera/config.py) · [main.py](src/forge_devices_realsense_camera/main.py)
+
+Example connections
+
+- [examples/dora_sensor_stream/dataflow_viewer.yaml](examples/dora_sensor_stream/dataflow_viewer.yaml) — `realsense_camera/image/color` → `image_viewer/image/color`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `master` | Forge 2.x | [pyproject.toml](pyproject.toml) · [interface](src/forge_devices_realsense_camera/main.py) |
+| `stable/1.x` | Forge 1.x | [pyproject.toml](https://github.com/PhyAgentOS/adapter-camera-realsense/blob/af5097eecd834ba7cf2833a7850be10175de9e0c/pyproject.toml) · [interface](https://github.com/PhyAgentOS/adapter-camera-realsense/blob/af5097eecd834ba7cf2833a7850be10175de9e0c/src/forge_devices_realsense_camera/main.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
